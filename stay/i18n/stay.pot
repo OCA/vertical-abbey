@@ -6,6 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 14:08+0000\n"
+"PO-Revision-Date: 2026-12-15 14:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -160,6 +162,7 @@ msgid "A stay with this number already exists for this company."
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__message_needaction
 #: model:ir.model.fields,field_description:stay.field_stay_stay__message_needaction
 msgid "Action Needed"
 msgstr ""
@@ -174,21 +177,25 @@ msgid "Active"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__activity_ids
 #: model:ir.model.fields,field_description:stay.field_stay_stay__activity_ids
 msgid "Activities"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__activity_exception_decoration
 #: model:ir.model.fields,field_description:stay.field_stay_stay__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__activity_state
 #: model:ir.model.fields,field_description:stay.field_stay_stay__activity_state
 msgid "Activity State"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__activity_type_icon
 #: model:ir.model.fields,field_description:stay.field_stay_stay__activity_type_icon
 msgid "Activity Type Icon"
 msgstr ""
@@ -200,6 +207,8 @@ msgstr ""
 
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_room__next_stay_arrival_time__afternoon
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__arrival_time__afternoon
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__departure_time__afternoon
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__arrival_time__afternoon
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__departure_time__afternoon
 msgid "Afternoon"
@@ -234,6 +243,13 @@ msgid "Archived"
 msgstr ""
 
 #. module: stay
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
+msgid ""
+"Are you sure you want to cancel this seminar? The related stays will not be "
+"cancelled."
+msgstr ""
+
+#. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_form
 msgid "Are you sure you want to cancel this stay?"
 msgstr ""
@@ -245,9 +261,11 @@ msgstr ""
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__arrival_date
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__arrival_date
 #: model:ir.model.fields,field_description:stay.field_stay_stay__arrival_date
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "Arrival Date"
 msgstr ""
 
@@ -271,6 +289,7 @@ msgstr ""
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__arrival_time
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__arrival_time
 #: model:ir.model.fields,field_description:stay.field_stay_stay__arrival_time
 msgid "Arrival Time"
 msgstr ""
@@ -343,6 +362,7 @@ msgid "Assigned"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__message_attachment_count
 #: model:ir.model.fields,field_description:stay.field_stay_stay__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
@@ -406,12 +426,15 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_mass_assign_form
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_stay_xlsx_form
 #: model_terms:ir.ui.view,arch_db:stay.stay_toclean_print_form
 msgid "Cancel"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__state__cancel
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__state__cancel
 msgid "Cancelled"
 msgstr ""
@@ -431,6 +454,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_form
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_search
 msgid "Clean"
+msgstr ""
+
+#. module: stay
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
+msgid "Close Registrations"
 msgstr ""
 
 #. module: stay
@@ -457,6 +485,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_room__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_room_mass_assign__company_id
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_stay__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_toclean_print__company_id
@@ -542,6 +571,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_room__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_room_mass_assign__create_uid
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_stay__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_tag__create_uid
@@ -562,6 +592,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_room__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_room_mass_assign__create_date
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_stay__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_tag__create_date
@@ -570,10 +601,12 @@ msgid "Created on"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__state__current
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__state__current
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "Current"
 msgstr ""
 
@@ -607,9 +640,11 @@ msgstr ""
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__departure_date
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__departure_date
 #: model:ir.model.fields,field_description:stay.field_stay_stay__departure_date
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "Departure Date"
 msgstr ""
 
@@ -627,6 +662,7 @@ msgstr ""
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__departure_time
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__departure_time
 #: model:ir.model.fields,field_description:stay.field_stay_stay__departure_time
 msgid "Departure Time"
 msgstr ""
@@ -641,6 +677,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/stay/static/src/views/stay_dashboard.xml:0
 msgid "Departures"
+msgstr ""
+
+#. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__description
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
+msgid "Description"
 msgstr ""
 
 #. module: stay
@@ -668,6 +710,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_room__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_room_mass_assign__display_name
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_stay__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_tag__display_name
@@ -702,6 +745,8 @@ msgstr ""
 
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_room__next_stay_arrival_time__evening
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__arrival_time__evening
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__departure_time__evening
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__arrival_time__evening
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__departure_time__evening
 msgid "Evening"
@@ -728,10 +773,12 @@ msgid "Filename"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__state__done
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__state__done
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "Finished"
 msgstr ""
 
@@ -748,16 +795,19 @@ msgid "Fire Report"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__message_follower_ids
 #: model:ir.model.fields,field_description:stay.field_stay_stay__message_follower_ids
 msgid "Followers"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__message_partner_ids
 #: model:ir.model.fields,field_description:stay.field_stay_stay__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,help:stay.field_stay_seminar__activity_type_icon
 #: model:ir.model.fields,help:stay.field_stay_stay__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
@@ -792,6 +842,12 @@ msgid "Frequency"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__state__full
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
+msgid "Full"
+msgstr ""
+
+#. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_journal_print__report_type__general
 msgid "General"
 msgstr ""
@@ -819,11 +875,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_room__group_id
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__group_id
 #: model:ir.model.fields,field_description:stay.field_stay_room_mass_assign__group_id
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__group_id
 #: model:ir.model.fields,field_description:stay.field_stay_stay__group_id
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "Group"
 msgstr ""
 
@@ -831,6 +889,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "Group By"
 msgstr ""
 
@@ -883,6 +942,11 @@ msgid "Guest Names"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__guest_qty
+msgid "Guest Qty"
+msgstr ""
+
+#. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_stay__guest_qty_to_assign
 msgid "Guest Qty To Assign"
 msgstr ""
@@ -919,6 +983,7 @@ msgid "Guests"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__has_message
 #: model:ir.model.fields,field_description:stay.field_stay_stay__has_message
 msgid "Has Message"
 msgstr ""
@@ -936,6 +1001,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_room__id
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__id
 #: model:ir.model.fields,field_description:stay.field_stay_room_mass_assign__id
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__id
 #: model:ir.model.fields,field_description:stay.field_stay_stay__id
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__id
 #: model:ir.model.fields,field_description:stay.field_stay_tag__id
@@ -944,21 +1010,25 @@ msgid "ID"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__activity_exception_icon
 #: model:ir.model.fields,field_description:stay.field_stay_stay__activity_exception_icon
 msgid "Icon"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,help:stay.field_stay_seminar__activity_exception_icon
 #: model:ir.model.fields,help:stay.field_stay_stay__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,help:stay.field_stay_seminar__message_needaction
 #: model:ir.model.fields,help:stay.field_stay_stay__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,help:stay.field_stay_seminar__message_has_error
 #: model:ir.model.fields,help:stay.field_stay_stay__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
@@ -976,6 +1046,7 @@ msgid "Immediate"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__message_is_follower
 #: model:ir.model.fields,field_description:stay.field_stay_stay__message_is_follower
 msgid "Is Follower"
 msgstr ""
@@ -1016,6 +1087,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_room__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_room_mass_assign__write_uid
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_stay__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_tag__write_uid
@@ -1036,6 +1108,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_room__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_room_mass_assign__write_date
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_stay__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_tag__write_date
@@ -1095,6 +1168,11 @@ msgid "Mass Assignation of Stay Rooms"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__max_guest_qty
+msgid "Max Number of Guests"
+msgstr ""
+
+#. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_room_mass_assign__assign_type__full
 msgid "Maximum Capacity"
 msgstr ""
@@ -1116,11 +1194,13 @@ msgid "Meals Report"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__message_has_error
 #: model:ir.model.fields,field_description:stay.field_stay_stay__message_has_error
 msgid "Message Delivery error"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__message_ids
 #: model:ir.model.fields,field_description:stay.field_stay_stay__message_ids
 msgid "Messages"
 msgstr ""
@@ -1133,6 +1213,8 @@ msgstr ""
 
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_room__next_stay_arrival_time__morning
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__arrival_time__morning
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__departure_time__morning
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__arrival_time__morning
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__departure_time__morning
 msgid "Morning"
@@ -1149,6 +1231,7 @@ msgid "Multi Stay Duplicate Wizard"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__my_activity_date_deadline
 #: model:ir.model.fields,field_description:stay.field_stay_stay__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
@@ -1157,11 +1240,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_line__my_stay_group
 #: model:ir.model.fields,field_description:stay.field_stay_room__my_stay_group
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__my_stay_group
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__my_stay_group
 #: model:ir.model.fields,field_description:stay.field_stay_stay__my_stay_group
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "My Stay Group"
 msgstr ""
 
@@ -1185,16 +1270,19 @@ msgid "New Refectory"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__activity_date_deadline
 #: model:ir.model.fields,field_description:stay.field_stay_stay__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__activity_summary
 #: model:ir.model.fields,field_description:stay.field_stay_stay__activity_summary
 msgid "Next Activity Summary"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__activity_type_id
 #: model:ir.model.fields,field_description:stay.field_stay_stay__activity_type_id
 msgid "Next Activity Type"
 msgstr ""
@@ -1322,6 +1410,12 @@ msgid "Notify by E-mail"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_stay__name
+msgid "Number"
+msgstr ""
+
+#. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__message_needaction_counter
 #: model:ir.model.fields,field_description:stay.field_stay_stay__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
@@ -1332,16 +1426,19 @@ msgid "Number of beds"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__message_has_error_counter
 #: model:ir.model.fields,field_description:stay.field_stay_stay__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,help:stay.field_stay_seminar__message_needaction_counter
 #: model:ir.model.fields,help:stay.field_stay_stay__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,help:stay.field_stay_seminar__message_has_error_counter
 #: model:ir.model.fields,help:stay.field_stay_stay__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
@@ -1373,6 +1470,17 @@ msgid "Open Stay"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields.selection,name:stay.selection__stay_seminar__state__open
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
+msgid "Open for Registration"
+msgstr ""
+
+#. module: stay
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
+msgid "Open for Registration, Full and Current Seminars"
+msgstr ""
+
+#. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_room__fire_report_sequence
 msgid "Order for Fire Report"
 msgstr ""
@@ -1386,6 +1494,11 @@ msgstr ""
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__assign_status__over-assigned
 msgid "Over Assigned"
+msgstr ""
+
+#. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__overbooked
+msgid "Overbooked"
 msgstr ""
 
 #. module: stay
@@ -1450,6 +1563,11 @@ msgid "Print to clean report"
 msgstr ""
 
 #. module: stay
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
+msgid "Re-open Registrations"
+msgstr ""
+
+#. module: stay
 #: model:ir.actions.act_window,name:stay.stay_refectory_action
 #: model:ir.ui.menu,name:stay.stay_refectory_menu
 msgid "Refectories"
@@ -1458,6 +1576,7 @@ msgstr ""
 #. module: stay
 #: model:ir.model,name:stay.model_stay_refectory
 #: model:ir.model.fields,field_description:stay.field_stay_line__refectory_id
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__refectory_id
 #: model:ir.model.fields,field_description:stay.field_stay_stay__refectory_id
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_search
 msgid "Refectory"
@@ -1489,6 +1608,7 @@ msgid "Reset to Default Values"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__activity_user_id
 #: model:ir.model.fields,field_description:stay.field_stay_stay__activity_user_id
 msgid "Responsible User"
 msgstr ""
@@ -1566,6 +1686,52 @@ msgid "Rooms to clean"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_stay__seminar_id
+#: model_terms:ir.ui.view,arch_db:stay.stay_form
+#: model_terms:ir.ui.view,arch_db:stay.stay_search
+msgid "Seminar"
+msgstr ""
+
+#. module: stay
+#. odoo-python
+#: code:addons/stay/models/stay_seminar.py:0
+msgid "Seminar '%(name)s' has a departure time but no departure date."
+msgstr ""
+
+#. module: stay
+#. odoo-python
+#: code:addons/stay/models/stay_seminar.py:0
+msgid ""
+"Seminar '%(name)s' has an arrival date (%(arrival_date)s) which is after the"
+" departure date (%(departure_date)s)."
+msgstr ""
+
+#. module: stay
+#. odoo-python
+#: code:addons/stay/models/stay_seminar.py:0
+msgid ""
+"Seminar '%(name)s' has an arrival date and departure date on the same day "
+"(%(date)s) but the arrival time and departure time are incompatible."
+msgstr ""
+
+#. module: stay
+#. odoo-python
+#: code:addons/stay/models/stay_seminar.py:0
+msgid "Seminar '%(name)s' has an arrival time but no arrival date."
+msgstr ""
+
+#. module: stay
+#: model:ir.actions.act_window,name:stay.stay_seminar_action
+#: model:ir.ui.menu,name:stay.stay_seminar_menu
+msgid "Seminars"
+msgstr ""
+
+#. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_stay__seminar_overbooked
+msgid "Seminary is Overbooked"
+msgstr ""
+
+#. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_building__sequence
 #: model:ir.model.fields,field_description:stay.field_stay_group__sequence
 #: model:ir.model.fields,field_description:stay.field_stay_refectory__sequence
@@ -1595,14 +1761,17 @@ msgstr ""
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_line__state
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__state
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__state
 #: model:ir.model.fields,field_description:stay.field_stay_stay__state
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "State"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,help:stay.field_stay_seminar__activity_state
 #: model:ir.model.fields,help:stay.field_stay_stay__activity_state
 msgid ""
 "Status based on activities\n"
@@ -1644,6 +1813,11 @@ msgid "Stay '%s' is not in Draft, Confirmed nor Current state."
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__stay_count
+msgid "Stay Count"
+msgstr ""
+
+#. module: stay
 #: model:ir.model,name:stay.model_stay_date_label
 msgid "Stay Date Label"
 msgstr ""
@@ -1674,13 +1848,13 @@ msgid "Stay Multi Duplicate"
 msgstr ""
 
 #. module: stay
-#: model:ir.model.fields,field_description:stay.field_stay_stay__name
-msgid "Stay Number"
+#: model_terms:ir.ui.view,arch_db:stay.stay_room_mass_assign_form
+msgid "Stay Room Mass Assign"
 msgstr ""
 
 #. module: stay
-#: model_terms:ir.ui.view,arch_db:stay.stay_room_mass_assign_form
-msgid "Stay Room Mass Assign"
+#: model:ir.model,name:stay.model_stay_seminar
+msgid "Stay Seminar"
 msgstr ""
 
 #. module: stay
@@ -1713,10 +1887,12 @@ msgstr ""
 #: model:ir.actions.act_window,name:stay.stay_action
 #: model:ir.model.fields,field_description:stay.field_res_partner__stay_ids
 #: model:ir.model.fields,field_description:stay.field_res_users__stay_ids
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__stay_ids
 #: model:ir.ui.menu,name:stay.stay_menu
 #: model:ir.ui.menu,name:stay.stay_sub_menu
 #: model:ir.ui.menu,name:stay.stay_top_menu
 #: model_terms:ir.ui.view,arch_db:stay.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
 #: model_terms:ir.ui.view,arch_db:stay.view_partner_form
 msgid "Stays"
 msgstr ""
@@ -1751,6 +1927,11 @@ msgstr ""
 #: model:ir.model.constraint,message:stay.constraint_stay_room_assign_guest_qty_positive
 #: model:ir.model.constraint,message:stay.constraint_stay_stay_guest_qty_positive
 msgid "The guest quantity must be positive."
+msgstr ""
+
+#. module: stay
+#: model:ir.model.constraint,message:stay.constraint_stay_seminar_max_guest_qty_positive
+msgid "The maximum number of guests cannot be negative."
 msgstr ""
 
 #. module: stay
@@ -1829,6 +2010,16 @@ msgid "This room has already been used in this stay."
 msgstr ""
 
 #. module: stay
+#: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
+msgid "This seminar is <strong>overbooked</strong>."
+msgstr ""
+
+#. module: stay
+#: model:ir.model.constraint,message:stay.constraint_stay_seminar_name_company_uniq
+msgid "This seminar with the same name already exists in this company."
+msgstr ""
+
+#. module: stay
 #. odoo-python
 #: code:addons/stay/models/stay.py:0
 msgid ""
@@ -1839,6 +2030,11 @@ msgstr ""
 #. module: stay
 #: model:ir.model.constraint,message:stay.constraint_stay_tag_name_uniq
 msgid "This tag already exists."
+msgstr ""
+
+#. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__name
+msgid "Title"
 msgstr ""
 
 #. module: stay
@@ -1879,6 +2075,7 @@ msgid "Tomorrow"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,help:stay.field_stay_seminar__activity_exception_decoration
 #: model:ir.model.fields,help:stay.field_stay_stay__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
@@ -1934,16 +2131,6 @@ msgid "Waiting Assignation"
 msgstr ""
 
 #. module: stay
-#: model:ir.model.fields,field_description:stay.field_stay_stay__website_message_ids
-msgid "Website Messages"
-msgstr ""
-
-#. module: stay
-#: model:ir.model.fields,help:stay.field_stay_stay__website_message_ids
-msgid "Website communication history"
-msgstr ""
-
-#. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_multi_duplicate__frequency__weekly
 msgid "Weekly"
 msgstr ""
@@ -1986,6 +2173,11 @@ msgstr ""
 msgid ""
 "arrives in the same time slot than the departure of this stay in the same "
 "room(s)."
+msgstr ""
+
+#. module: stay
+#: model_terms:ir.ui.view,arch_db:stay.stay_form
+msgid "is <strong>overbooked</strong>."
 msgstr ""
 
 #. module: stay

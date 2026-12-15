@@ -90,7 +90,7 @@ class StaySeminar(models.Model):
         (
             "name_company_uniq",
             "unique(name, company_id)",
-            "This seminar with the same name already exists in this company.",
+            "A seminar with the same name already exists in this company.",
         ),
         (
             "max_guest_qty_positive",
