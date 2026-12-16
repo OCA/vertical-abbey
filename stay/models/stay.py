@@ -42,7 +42,7 @@ class StayStay(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _check_company_auto = True
 
-    name = fields.Char(string="Stay Number", default=lambda self: _("New"), copy=False)
+    name = fields.Char(string="Number", default=lambda self: _("New"), copy=False)
     company_id = fields.Many2one(
         "res.company",
         required=True,
@@ -66,7 +66,15 @@ class StayStay(models.Model):
         precompute=True,
     )
     guest_qty = fields.Integer(string="Guest Quantity", default=1, tracking=True)
-    arrival_date = fields.Date(required=True, tracking=True, index=True)
+    arrival_date = fields.Date(
+        required=True,
+        tracking=True,
+        index=True,
+        compute="_compute_arrival_date_and_time",
+        store=True,
+        readonly=False,
+        precompute=True,
+    )
     arrival_time = fields.Selection(
         [
             ("morning", "Morning"),
@@ -76,6 +84,10 @@ class StayStay(models.Model):
         ],
         required=True,
         tracking=True,
+        compute="_compute_arrival_date_and_time",
+        store=True,
+        readonly=False,
+        precompute=True,
     )
     arrival_datetime = fields.Datetime(
         compute="_compute_arrival_datetime",
@@ -84,7 +96,15 @@ class StayStay(models.Model):
         string="Arrival Date and Time",
     )
     arrival_note = fields.Char()
-    departure_date = fields.Date(required=True, tracking=True, index=True)
+    departure_date = fields.Date(
+        required=True,
+        tracking=True,
+        index=True,
+        compute="_compute_departure_date_and_time",
+        store=True,
+        readonly=False,
+        precompute=True,
+    )
     departure_time = fields.Selection(
         [
             ("morning", "Morning"),
@@ -94,6 +114,10 @@ class StayStay(models.Model):
         ],
         required=True,
         tracking=True,
+        compute="_compute_departure_date_and_time",
+        store=True,
+        readonly=False,
+        precompute=True,
     )
     departure_datetime = fields.Datetime(
         compute="_compute_departure_datetime",
@@ -121,9 +145,17 @@ class StayStay(models.Model):
         default=lambda self: self.env.user.context_stay_group_id.id or False,
         index=True,
     )
-    # to workaround the bug https://github.com/OCA/web/issues/1446
-    # in v12+, if this PR is merged https://github.com/OCA/web/issues/1446
-    # the we could use color_field
+    seminar_id = fields.Many2one(
+        "stay.seminar",
+        tracking=True,
+        copy=False,
+        domain="[('company_id', '=', company_id), ('state', '=', 'open')]",
+        ondelete="restrict",
+        check_company=True,
+    )
+    seminar_overbooked = fields.Boolean(
+        related="seminar_id.overbooked", string="Seminary is Overbooked"
+    )
     line_ids = fields.One2many(
         "stay.line",
         "stay_id",
@@ -266,17 +298,41 @@ class StayStay(models.Model):
                 partner_name = stay.partner_id._stay_get_partner_name()
             stay.partner_name = partner_name
 
-    @api.depends("group_id")
+    @api.depends("group_id", "seminar_id", "company_id")
     def _compute_refectory_id(self):
         for stay in self:
             refectory_id = False
-            if stay.group_id and stay.group_id.default_refectory_id:
+            if stay.seminar_id and stay.seminar_id.refectory_id:
+                refectory_id = stay.seminar_id.refectory_id.id
+            elif stay.group_id and stay.group_id.default_refectory_id:
                 refectory_id = stay.group_id.default_refectory_id.id
             elif stay.company_id.default_refectory_id:
                 refectory_id = stay.company_id.default_refectory_id.id
             stay.refectory_id = refectory_id
             if stay.group_id:
                 stay.no_meals = stay.group_id.default_no_meals
+
+    @api.depends("seminar_id")
+    def _compute_arrival_date_and_time(self):
+        for stay in self:
+            if stay.seminar_id:
+                if stay.seminar_id.arrival_date:
+                    stay.arrival_date = stay.seminar_id.arrival_date
+                if stay.seminar_id.arrival_time:
+                    stay.arrival_time = stay.seminar_id.arrival_time
+
+    @api.depends("seminar_id", "arrival_date")
+    def _compute_departure_date_and_time(self):
+        for stay in self:
+            if stay.seminar_id:
+                if stay.seminar_id.departure_date:
+                    stay.departure_date = stay.seminar_id.departure_date
+                if stay.seminar_id.departure_time:
+                    stay.departure_time = stay.seminar_id.departure_time
+            if stay.arrival_date and (
+                not stay.departure_date or stay.departure_date < stay.arrival_date
+            ):
+                stay.departure_date = stay.arrival_date
 
     @api.depends_context("uid")
     @api.depends("group_id")
@@ -468,13 +524,6 @@ class StayStay(models.Model):
                 )
                 stay.arrival_date = arrival_date
                 stay.arrival_time = arrival_time
-
-    @api.onchange("arrival_date")
-    def arrival_date_change(self):
-        if self.arrival_date and (
-            not self.departure_date or self.departure_date < self.arrival_date
-        ):
-            self.departure_date = self.arrival_date
 
     @api.model
     def default_get(self, fields_list):
@@ -847,6 +896,22 @@ class StayStay(models.Model):
             [("state", "=", "draft"), ("departure_date", "<", today_dt)]
         )
         to_cancel.write({"state": "cancel"})
+        # same for seminars
+        seminars_to_done = self.env["stay.seminar"].search(
+            [
+                ("state", "in", ("open", "full", "current")),
+                ("departure_date", "<", today_dt),
+            ]
+        )
+        seminars_to_done.write({"state": "done"})
+        seminars_to_current = self.env["stay.seminar"].search(
+            [
+                ("state", "in", ("open", "full")),
+                ("arrival_date", "<=", today_dt),
+                ("departure_date", ">=", today_dt),
+            ]
+        )
+        seminars_to_current.write({"state": "current"})
         logger.info("End cron stay state update")
 
     def _get_assign_base_conflict_domain(self):

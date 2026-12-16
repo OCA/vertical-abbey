@@ -104,6 +104,14 @@
                     name="same_time_next_stay_id"
                 /> arrives in the same time slot than the departure of this stay in the same room(s).
             </div>
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="not seminar_overbooked"
+                >
+                    Seminar <field name="seminar_id" readonly="1" /> is <strong
+                >overbooked</strong>.
+    </div>
 
                 <sheet>
                     <div class="oe_button_box" name="button_box" />
@@ -124,6 +132,7 @@
                             <field name="partner_id" invisible="construction" />
                             <field name="partner_name" />
                             <field name="guest_qty" />
+                            <field name="seminar_id" />
                             <field
                                 name="tag_ids"
                                 widget="many2many_tags"
@@ -237,6 +246,11 @@
                 />
                 <field name="guest_qty" sum="1" />
                 <field name="partner_name" invisible="context.get('partner_view')" />
+                <field
+                    name="seminar_id"
+                    optional="show"
+                    column_invisible="context.get('stay_seminar_main_view')"
+                />
                 <field name="arrival_date" />
                 <field name="arrival_time" />
                 <field name="arrival_note" optional="show" />
@@ -303,6 +317,11 @@
                 />
                 <field name="guest_qty" sum="1" />
                 <field name="partner_name" invisible="context.get('partner_view')" />
+                <field
+                    name="seminar_id"
+                    optional="show"
+                    column_invisible="context.get('stay_seminar_main_view')"
+                />
                 <field name="arrival_date" />
                 <field name="arrival_time" />
                 <field name="arrival_note" optional="show" />
@@ -373,6 +392,11 @@
                 />
                 <field name="guest_qty" sum="1" />
                 <field name="partner_name" invisible="context.get('partner_view')" />
+                <field
+                    name="seminar_id"
+                    optional="show"
+                    column_invisible="context.get('stay_seminar_main_view')"
+                />
                 <field name="arrival_date" />
                 <field name="arrival_time" />
                 <field name="arrival_note" optional="show" />
@@ -419,6 +443,7 @@
                     string="Guest Name or Stay Number"
                 />
                 <field name="partner_id" />
+                <field name="seminar_id" />
                 <field name="group_id" groups="stay.group_stay_group" />
                 <field
                     name="departure_date"
@@ -500,6 +525,12 @@
                         context="{'group_by': 'group_id'}"
                         groups="stay.group_stay_group"
                     />
+                    <filter
+                        name="seminar_groupby"
+                        string="Seminar"
+                        context="{'group_by': 'seminar_id'}"
+                    />
+
                     <filter
                         name="state_groupby"
                         string="State"

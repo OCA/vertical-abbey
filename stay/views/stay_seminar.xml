@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Copyright 2026 Akretion France (https://www.akretion.com/)
+  @author: Alexis de Lattre <alexis.delattre@akretion.com>
+  License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="stay_seminar_form" model="ir.ui.view">
+        <field name="model">stay.seminar</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="full_button"
+                        type="object"
+                        string="Close Registrations"
+                        invisible="state != 'open'"
+                    />
+                    <button
+                        name="open_button"
+                        type="object"
+                        string="Re-open Registrations"
+                        invisible="state not in ('full', 'cancel')"
+                    />
+                    <button
+                        name="cancel_button"
+                        type="object"
+                        string="Cancel"
+                        confirm="Are you sure you want to cancel this seminar? The related stays will not be cancelled."
+                        invisible="state in ('done', 'cancel')"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="open,full,current,done"
+                    />
+                </header>
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="not overbooked"
+                >
+                    This seminar is <strong>overbooked</strong>.
+    </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            class="oe_stat_button"
+                            type="object"
+                            name="stay_count_button"
+                            icon="fa-bed"
+                        >
+                            <field string="Stays" name="stay_count" widget="statinfo" />
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group name="main">
+                        <group name="main-left">
+                            <field name="arrival_date" />
+                            <field name="arrival_time" />
+                            <field name="departure_date" />
+                            <field name="departure_time" />
+                        </group>
+                        <group name="main-right">
+                            <field name="guest_qty" />
+                            <field name="max_guest_qty" />
+                            <field
+                                name="group_id"
+                                options="{'no_create': True}"
+                                groups="stay.group_stay_group"
+                            />
+                            <field name="refectory_id" options="{'no_create': True}" />
+                            <field name="organizer_partner_id" />
+
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                    </group>
+                    <group name="description" string="Description">
+                        <field name="description" colspan="2" nolabel="1" />
+                    </group>
+                    <group name="stays" string="Stays">
+                        <field name="stay_ids" colspan="2" nolabel="1" />
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="stay_seminar_list" model="ir.ui.view">
+        <field name="model">stay.seminar</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="overbooked">
+                <field name="name" decoration-bf="1" />
+                <field name="arrival_date" />
+                <field name="arrival_time" optional="show" />
+                <field name="departure_date" />
+                <field name="departure_time" optional="show" />
+                <field name="guest_qty" sum="1" />
+                <field name="max_guest_qty" sum="1" />
+                <field name="group_id" groups="stay.group_stay_group" />
+                <field name="refectory_id" optional="hide" />
+                <field name="organizer_partner_id" optional="hide" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'open'"
+                    decoration-success="state == 'full'"
+                    decoration-warning="state == 'current'"
+                    decoration-muted="state == 'cancel'"
+                    decoration-danger="state == 'done'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="stay_seminar_search" model="ir.ui.view">
+        <field name="model">stay.seminar</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="group_id" groups="stay.group_stay_group" />
+                <separator />
+                <filter
+                    string="My Stay Group"
+                    name="my_stay_group"
+                    domain="[('my_stay_group', '=', True)]"
+                />
+                <separator />
+                <filter
+                    string="Open for Registration"
+                    name="open"
+                    domain="[('state', '=', 'open')]"
+                />
+                <filter string="Full" name="full" domain="[('state', '=', 'full')]" />
+                <filter
+                    string="Current"
+                    name="current"
+                    domain="[('state', '=', 'current')]"
+                />
+
+                <filter
+                    string="Finished"
+                    name="done"
+                    domain="[('state', '=', 'done')]"
+                />
+                <filter
+                    string="Cancel"
+                    name="cancel"
+                    domain="[('state', '=', 'cancel')]"
+                />
+                <separator />
+                <filter
+                    string="Open for Registration, Full and Current Seminars"
+                    name="open_full_current"
+                    domain="[('state', 'in', ('open', 'full', 'current'))]"
+                />
+                <separator />
+                <filter string="Arrival Date" name="arrival_date" date="arrival_date" />
+                <filter
+                    string="Departure Date"
+                    name="departure_date"
+                    date="departure_date"
+                />
+                <group string="Group By" name="groupby">
+                    <filter
+                        name="group_groupby"
+                        string="Group"
+                        context="{'group_by': 'group_id'}"
+                        groups="stay.group_stay_group"
+                    />
+                    <filter
+                        name="state_groupby"
+                        string="State"
+                        context="{'group_by': 'state'}"
+                    />
+                    <filter
+                        name="arrival_date_groupby"
+                        string="Arrival Date"
+                        context="{'group_by': 'arrival_date'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="stay_seminar_pivot" model="ir.ui.view">
+        <field name="model">stay.seminar</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="state" type="row" />
+                <field name="guest_qty" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="stay_seminar_calendar" model="ir.ui.view">
+        <field name="model">stay.seminar</field>
+        <field name="arch" type="xml">
+            <calendar
+                color="group_id"
+                date_start="arrival_date"
+                date_stop="departure_date"
+                mode="month"
+            >
+                <field name="name" />
+                <field name="arrival_date" />
+                <field name="arrival_time" />
+                <field name="departure_date" />
+                <field name="departure_time" />
+                <field name="guest_qty" />
+            </calendar>
+        </field>
+    </record>
+
+    <record id="stay_seminar_action" model="ir.actions.act_window">
+        <field name="name">Seminars</field>
+        <field name="res_model">stay.seminar</field>
+        <field name="view_mode">list,form,calendar,pivot</field>
+        <field
+            name="context"
+        >{'search_default_open_full_current': True, 'search_default_my_stay_group': True, 'stay_seminar_main_view': True}</field>
+    </record>
+
+    <menuitem
+        id="stay_seminar_menu"
+        action="stay_seminar_action"
+        parent="stay_sub_menu"
+        sequence="35"
+    />
+</odoo>
