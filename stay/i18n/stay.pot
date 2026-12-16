@@ -6,8 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 20:28+0000\n"
-"PO-Revision-Date: 2026-12-16 20:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -2210,6 +2208,18 @@ msgstr ""
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__assign_status__none
 msgid "Waiting Assignation"
+msgstr ""
+
+#. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__website_message_ids
+#: model:ir.model.fields,field_description:stay.field_stay_stay__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: stay
+#: model:ir.model.fields,help:stay.field_stay_seminar__website_message_ids
+#: model:ir.model.fields,help:stay.field_stay_stay__website_message_ids
+msgid "Website communication history"
 msgstr ""
 
 #. module: stay
