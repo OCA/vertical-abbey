@@ -6,7 +6,7 @@
 
 {
     "name": "Stay",
-    "version": "18.0.1.4.0",
+    "version": "18.0.1.5.0",
     "category": "Lodging",
     "license": "AGPL-3",
     "summary": "Simple management of stays and meals",
