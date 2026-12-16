@@ -35,7 +35,7 @@
     </record>
 
     <record id="stay_stay_xlsx_action" model="ir.actions.act_window">
-        <field name="name">Calendar XLSX</field>
+        <field name="name">Calendar Excel</field>
         <field name="res_model">stay.stay.xlsx</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>

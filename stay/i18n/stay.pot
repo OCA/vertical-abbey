@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 14:08+0000\n"
-"PO-Revision-Date: 2026-12-15 14:08+0000\n"
+"POT-Creation-Date: 2026-12-16 20:28+0000\n"
+"PO-Revision-Date: 2026-12-16 20:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -149,6 +149,11 @@ msgid "A room with this code already exists in this company."
 msgstr ""
 
 #. module: stay
+#: model:ir.model.constraint,message:stay.constraint_stay_seminar_name_company_uniq
+msgid "A seminar with the same name already exists in this company."
+msgstr ""
+
+#. module: stay
 #. odoo-python
 #: code:addons/stay/wizard/stay_multi_duplicate.py:0
 msgid ""
@@ -216,6 +221,7 @@ msgstr ""
 
 #. module: stay
 #. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
 #: code:addons/stay/wizard/stay_stay_xlsx.py:0
 msgid "All"
 msgstr ""
@@ -380,6 +386,12 @@ msgid "Bed Nights"
 msgstr ""
 
 #. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
+msgid "Bfast"
+msgstr ""
+
+#. module: stay
 #. odoo-javascript
 #: code:addons/stay/static/src/views/stay_dashboard.xml:0
 #: model:ir.model.fields,field_description:stay.field_stay_line__breakfast_qty
@@ -413,7 +425,7 @@ msgstr ""
 #. module: stay
 #: model:ir.actions.act_window,name:stay.stay_stay_xlsx_action
 #: model:ir.ui.menu,name:stay.stay_stay_xlsx_menu
-msgid "Calendar XLSX"
+msgid "Calendar Excel"
 msgstr ""
 
 #. module: stay
@@ -422,6 +434,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_mass_update_form
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_reset
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_search
+#: model_terms:ir.ui.view,arch_db:stay.stay_line_xlsx_form
 #: model_terms:ir.ui.view,arch_db:stay.stay_multi_duplicate_form
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_assign_search
 #: model_terms:ir.ui.view,arch_db:stay.stay_room_mass_assign_form
@@ -481,6 +494,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_group__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_journal_print__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_line__company_id
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_refectory__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_room__company_id
 #: model:ir.model.fields,field_description:stay.field_stay_room_assign__company_id
@@ -566,6 +580,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_line__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_line_reset__create_uid
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_multi_duplicate__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_refectory__create_uid
 #: model:ir.model.fields,field_description:stay.field_stay_room__create_uid
@@ -587,6 +602,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_line__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_line_reset__create_date
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_multi_duplicate__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_refectory__create_date
 #: model:ir.model.fields,field_description:stay.field_stay_room__create_date
@@ -687,7 +703,9 @@ msgstr ""
 
 #. module: stay
 #. odoo-javascript
+#. odoo-python
 #: code:addons/stay/static/src/views/stay_dashboard.xml:0
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
 msgid "Dinner"
 msgstr ""
 
@@ -705,6 +723,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_line__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_line_reset__display_name
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_multi_duplicate__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_refectory__display_name
 #: model:ir.model.fields,field_description:stay.field_stay_room__display_name
@@ -732,10 +751,23 @@ msgid "Draft, Confirmed and Current Stays"
 msgstr ""
 
 #. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
+msgid "Edited on %s"
+msgstr ""
+
+#. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__end_date
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__end_date
 #: model:ir.model.fields,field_description:stay.field_stay_multi_duplicate__end_date
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__end_date
 msgid "End Date"
+msgstr ""
+
+#. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
+msgid "End date must be after start date."
 msgstr ""
 
 #. module: stay
@@ -753,6 +785,11 @@ msgid "Evening"
 msgstr ""
 
 #. module: stay
+#: model:ir.model,name:stay.model_stay_line_xlsx
+msgid "Excel Stay Line Export"
+msgstr ""
+
+#. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_room__fire_report_exclude
 msgid "Exclude from Fire Report"
 msgstr ""
@@ -763,13 +800,9 @@ msgid "Excluded from Fire Report"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__file_xlsx
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__file_xlsx
 msgid "File Xlsx"
-msgstr ""
-
-#. module: stay
-#: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__filename
-msgid "Filename"
 msgstr ""
 
 #. module: stay
@@ -865,6 +898,7 @@ msgstr ""
 
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_journal_print_form
+#: model_terms:ir.ui.view,arch_db:stay.stay_line_xlsx_form
 #: model_terms:ir.ui.view,arch_db:stay.stay_stay_xlsx_form
 #: model_terms:ir.ui.view,arch_db:stay.stay_toclean_print_form
 msgid "Get Report"
@@ -900,6 +934,7 @@ msgstr ""
 
 #. module: stay
 #: model:ir.actions.act_window,name:stay.stay_group_action
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__group_ids
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__group_ids
 #: model:ir.ui.menu,name:stay.stay_group_menu
 msgid "Groups"
@@ -977,6 +1012,8 @@ msgid "Guest has left before the end of his stay."
 msgstr ""
 
 #. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
 #: model:ir.ui.menu,name:stay.partners
 #: model_terms:ir.ui.view,arch_db:stay.report_stayjournalmeal_document
 msgid "Guests"
@@ -996,6 +1033,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_line__id
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__id
 #: model:ir.model.fields,field_description:stay.field_stay_line_reset__id
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__id
 #: model:ir.model.fields,field_description:stay.field_stay_multi_duplicate__id
 #: model:ir.model.fields,field_description:stay.field_stay_refectory__id
 #: model:ir.model.fields,field_description:stay.field_stay_room__id
@@ -1082,6 +1120,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_line__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_line_reset__write_uid
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_multi_duplicate__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_refectory__write_uid
 #: model:ir.model.fields,field_description:stay.field_stay_room__write_uid
@@ -1103,6 +1142,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_line__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_line_reset__write_date
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_multi_duplicate__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_refectory__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_room__write_date
@@ -1114,6 +1154,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:stay.field_stay_tag__write_date
 #: model:ir.model.fields,field_description:stay.field_stay_toclean_print__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
+msgid "Lun."
 msgstr ""
 
 #. module: stay
@@ -1183,8 +1229,16 @@ msgid "Meal plan"
 msgstr ""
 
 #. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
 #: model:ir.model.fields.selection,name:stay.selection__stay_journal_print__report_type__meal
 msgid "Meals"
+msgstr ""
+
+#. module: stay
+#: model:ir.actions.act_window,name:stay.stay_line_xlsx_action
+#: model:ir.ui.menu,name:stay.stay_line_xlsx_menu
+msgid "Meals Excel"
 msgstr ""
 
 #. module: stay
@@ -1492,6 +1546,11 @@ msgid "Ordo"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_seminar__organizer_partner_id
+msgid "Organizer"
+msgstr ""
+
+#. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__assign_status__over-assigned
 msgid "Over Assigned"
 msgstr ""
@@ -1499,6 +1558,12 @@ msgstr ""
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_seminar__overbooked
 msgid "Overbooked"
+msgstr ""
+
+#. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
+msgid "PN"
 msgstr ""
 
 #. module: stay
@@ -1653,6 +1718,8 @@ msgid "Room assignments"
 msgstr ""
 
 #. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
 #: model:ir.actions.act_window,name:stay.stay_room_action
 #: model:ir.model.fields,field_description:stay.field_stay_building__room_ids
 #: model:ir.model.fields,field_description:stay.field_stay_group__room_ids
@@ -1747,12 +1814,28 @@ msgid "Settings"
 msgstr ""
 
 #. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__show_breakfast
+msgid "Show Breakfast"
+msgstr ""
+
+#. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__show_picnic
+msgid "Show Picnic"
+msgstr ""
+
+#. module: stay
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__show_rooms
+msgid "Show Rooms"
+msgstr ""
+
+#. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_form
 msgid "Special stay to mark rooms as unavailable due to construction works."
 msgstr ""
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__start_date
+#: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__start_date
 #: model:ir.model.fields,field_description:stay.field_stay_multi_duplicate__start_date
 #: model:ir.model.fields,field_description:stay.field_stay_stay_xlsx__start_date
 msgid "Start Date"
@@ -1781,6 +1864,8 @@ msgid ""
 msgstr ""
 
 #. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_stay_xlsx.py:0
 #: model:ir.model.fields,field_description:stay.field_stay_line__stay_id
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__stay_id
 #: model:ir.model.fields,field_description:stay.field_stay_line_reset__stay_id
@@ -1883,6 +1968,8 @@ msgid "Stay: update state"
 msgstr ""
 
 #. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_stay_xlsx.py:0
 #: model:ir.actions.act_window,name:stay.res_partner_stay_action
 #: model:ir.actions.act_window,name:stay.stay_action
 #: model:ir.model.fields,field_description:stay.field_res_partner__stay_ids
@@ -1895,12 +1982,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
 #: model_terms:ir.ui.view,arch_db:stay.view_partner_form
 msgid "Stays"
-msgstr ""
-
-#. module: stay
-#. odoo-python
-#: code:addons/stay/wizard/stay_stay_xlsx.py:0
-msgid "Stays - %s"
 msgstr ""
 
 #. module: stay
@@ -2015,11 +2096,6 @@ msgid "This seminar is <strong>overbooked</strong>."
 msgstr ""
 
 #. module: stay
-#: model:ir.model.constraint,message:stay.constraint_stay_seminar_name_company_uniq
-msgid "This seminar with the same name already exists in this company."
-msgstr ""
-
-#. module: stay
 #. odoo-python
 #: code:addons/stay/models/stay.py:0
 msgid ""
@@ -2072,6 +2148,12 @@ msgstr ""
 #: code:addons/stay/static/src/views/stay_dashboard.xml:0
 #: model_terms:ir.ui.view,arch_db:stay.stay_line_search
 msgid "Tomorrow"
+msgstr ""
+
+#. module: stay
+#. odoo-python
+#: code:addons/stay/wizard/stay_line_xlsx.py:0
+msgid "Totals:"
 msgstr ""
 
 #. module: stay

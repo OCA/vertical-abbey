@@ -85,6 +85,9 @@ class StaySeminar(models.Model):
     )
     stay_count = fields.Integer(compute="_compute_stay_count")
     description = fields.Html()
+    organizer_partner_id = fields.Many2one(
+        "res.partner", string="Organizer", tracking=True
+    )
 
     _sql_constraints = [
         (

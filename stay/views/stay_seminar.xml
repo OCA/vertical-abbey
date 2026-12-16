@@ -75,6 +75,7 @@
                                 groups="stay.group_stay_group"
                             />
                             <field name="refectory_id" options="{'no_create': True}" />
+                            <field name="organizer_partner_id" />
 
                             <field
                                 name="company_id"
@@ -107,6 +108,7 @@
                 <field name="max_guest_qty" sum="1" />
                 <field name="group_id" groups="stay.group_stay_group" />
                 <field name="refectory_id" optional="hide" />
+                <field name="organizer_partner_id" optional="hide" />
                 <field
                     name="company_id"
                     groups="base.group_multi_company"

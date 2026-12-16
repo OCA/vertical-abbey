@@ -14,8 +14,9 @@ _logger = logging.getLogger(__name__)
 
 try:
     import xlsxwriter
-except ImportError:
-    _logger.debug("Can not import xlsxwriter`.")
+except (OSError, ImportError) as err:
+    _logger.debug("Cannot import xlsxwriter. Error details below.")
+    _logger.debug(err)
 
 
 class StayStayXlsx(models.TransientModel):
@@ -49,7 +50,6 @@ class StayStayXlsx(models.TransientModel):
         "stay.group", string="Groups", domain="[('company_id', '=', company_id)]"
     )
     file_xlsx = fields.Binary(readonly=True)
-    filename = fields.Char(readonly=True)
 
     def prepare_tab(self):
         res = {}
@@ -66,10 +66,9 @@ class StayStayXlsx(models.TransientModel):
     def run(self):
         self.ensure_one()
         srao = self.env["stay.room.assign"]
+        stays_str = self.env._("Stays")
         start_date_dt = self.start_date
         end_date_dt = self.end_date
-        #        start_date_dt = fields.Date.from_string(start_date)
-        #        end_date_dt = fields.Date.from_string(end_date)
         date_labels = self.env["stay.date.label"].search_read(
             [
                 ("date", ">=", self.start_date),
@@ -99,7 +98,7 @@ class StayStayXlsx(models.TransientModel):
                     "font_size": 12,
                     "align": "center",
                     "valign": "vcenter",
-                    "bg_color": "#fff830",
+                    "bg_color": "#e6e6e6",
                 }
             )
             header_room = workbook.add_format(
@@ -108,7 +107,7 @@ class StayStayXlsx(models.TransientModel):
                     "font_size": 12,
                     "align": "center",
                     "valign": "vcenter",
-                    "bg_color": "#baf9ff",
+                    "bg_color": "#e6e6e6",
                 }
             )
             sunday_color = "#f7ffb0"
@@ -136,7 +135,7 @@ class StayStayXlsx(models.TransientModel):
                 {"font_size": font_size, "align": "left", "bg_color": "#7eb7fc"}
             )
             i = 0
-            sheet.write(i, 0, _("Stays - %s") % self.company_id.name, title)
+            sheet.write(i, 0, f"{stays_str} - {self.company_id.name}", title)
             i += 1
             sheet.write(i, 0, _("Date"), header_other)
             sheet.write(i, 1, _("Celebration"), header_other)
@@ -192,20 +191,13 @@ class StayStayXlsx(models.TransientModel):
         workbook.close()
         file_data.seek(0)
         today = fields.Date.context_today(self)
-        filename = f"Stay_{today}.xlsx"
+        filename = f"{stays_str}_{today}.xlsx"
         export_file_b64 = base64.encodebytes(file_data.read())
-        self.write(
-            {
-                "filename": filename,
-                "file_xlsx": export_file_b64,
-            }
-        )
+        self.write({"file_xlsx": export_file_b64})
         action = {
-            "name": "Stay",
+            "name": self.env._("Stay"),
             "type": "ir.actions.act_url",
-            "url": "web/content/?model=%s&id=%d&filename_field=filename&"
-            "field=file_xlsx&download=true&filename=%s"
-            % (self._name, self.id, self.filename),
+            "url": f"web/content/{self._name}/{self.id}/file_xlsx/{filename}",
             "target": "self",
         }
         return action
