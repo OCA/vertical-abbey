@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from collections import defaultdict
+from datetime import timedelta
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
@@ -53,6 +54,11 @@ class MassRequest(models.Model):
         string="Celebration Requested Date",
         help="If the donor want the mass to be celebrated at a particular "
         "date, select it here. Otherwise, leave empty.",
+    )
+    request_date_end = fields.Date(
+        compute="_compute_request_date_end",
+        store=True,
+        string="Celebration Requested End Date",
     )
     product_id = fields.Many2one(
         "product.product",
@@ -189,6 +195,19 @@ class MassRequest(models.Model):
             req.state = state
             req.mass_remaining_quantity = remaining_qty
             req.remaining_offering = remaining_offering
+
+    @api.depends("request_date", "type_id")
+    def _compute_request_date_end(self):
+        for req in self:
+            date_end = False
+            if req.request_date and req.type_id:
+                if req.type_id.quantity == 1 and req.type_id.uninterrupted:  # serie
+                    # We don't do "days -1" because the calendar view shows
+                    # the end date as 00:00
+                    date_end = req.request_date + timedelta(req.quantity)
+                else:
+                    date_end = req.request_date + timedelta(req.type_id.quantity)
+            req.request_date_end = date_end
 
     @api.depends("quantity", "product_id", "company_id")
     def _compute_offering(self):
