@@ -5,6 +5,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from dateutil.relativedelta import relativedelta
+import datetime
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
@@ -48,7 +49,7 @@ class MassJournalGenerate(models.TransientModel):
     def _multi_allowed_dates(self):
         """We return only Christmas date"""
         year = fields.Date.context_today(self).year
-        return [f"{year}-12-25"]
+        return [datetime.date(year, 12, 25)]
 
     @api.onchange("journal_date")
     def journal_date_on_change(self):
