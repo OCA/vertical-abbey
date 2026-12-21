@@ -207,6 +207,11 @@ msgid "Celebration Requested Date"
 msgstr ""
 
 #. module: donation_mass
+#: model:ir.model.fields,field_description:donation_mass.field_mass_request__request_date_end
+msgid "Celebration Requested End Date"
+msgstr ""
+
+#. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__name
 msgid "Community Code"
 msgstr ""
