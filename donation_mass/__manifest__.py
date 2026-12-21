@@ -11,7 +11,7 @@
     "author": "Barroux Abbey, Akretion, Odoo Community Association (OCA)",
     "maintainers": ["alexis-via"],
     "website": "https://github.com/OCA/vertical-abbey",
-    "depends": ["donation"],
+    "depends": ["donation", "web_timeline"],
     "data": [
         "security/mass_security.xml",
         "security/ir.model.access.csv",

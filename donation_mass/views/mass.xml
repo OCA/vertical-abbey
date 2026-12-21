@@ -357,10 +357,43 @@
         </field>
     </record>
 
+    <record id="mass_request_timeline" model="ir.ui.view">
+        <field name="name">mass.request.timeline</field>
+        <field name="model">mass.request</field>
+        <field name="arch" type="xml">
+            <timeline
+                date_start="request_date"
+                date_stop="request_date_end"
+                default_group_by="celebrant_id"
+                event_open_popup="true"
+                mode="month"
+                zoomKey="ctrlKey"
+            />
+        </field>
+    </record>
+
+    <record id="mass_request_calendar" model="ir.ui.view">
+        <field name="name">mass.request.calendar</field>
+        <field name="model">mass.request</field>
+        <field name="arch" type="xml">
+            <calendar
+                color="celebrant_id"
+                date_start="request_date"
+                date_stop="request_date_end"
+                mode="month"
+            >
+                <field name="partner_id" />
+                <field name="celebrant_id" filters="1" />
+                <field name="type_id" />
+                <field name="intention" />
+            </calendar>
+        </field>
+    </record>
+
     <record id="mass_request_action" model="ir.actions.act_window">
         <field name="name">Mass Requests</field>
         <field name="res_model">mass.request</field>
-        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="view_mode">list,form,timeline,calendar,pivot,graph</field>
     </record>
 
     <menuitem
@@ -443,6 +476,7 @@
                 <field
                     name="product_id"
                     column_invisible="not context.get('mass_line_main_view')"
+                    optional="show"
                 />
                 <field name="type_id" optional="hide" />
                 <field
@@ -453,6 +487,7 @@
                 <field
                     name="request_date"
                     column_invisible="not context.get('mass_line_main_view')"
+                    optional="show"
                 />
                 <field name="celebrant_id" />
                 <field
@@ -464,6 +499,11 @@
                 <field name="unit_offering" sum="Total Offering" optional="show" />
                 <field name="conventual_id" optional="show" />
                 <field name="move_id" optional="hide" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    invisible="not context.get('mass_line_main_view')"
+                />
                 <field
                     name="state"
                     widget="badge"
