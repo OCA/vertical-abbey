@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-06 13:47+0000\n"
+"PO-Revision-Date: 2026-12-26 16:21+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_res_partner__stay_count
@@ -290,7 +290,7 @@ msgstr "Una camera con questo codice esiste già in questa azienda."
 #. module: stay
 #: model:ir.model.constraint,message:stay.constraint_stay_seminar_name_company_uniq
 msgid "A seminar with the same name already exists in this company."
-msgstr ""
+msgstr "Esiste già un seminario con lo stesso nome in questa azienda."
 
 #. module: stay
 #. odoo-python
@@ -395,6 +395,8 @@ msgid ""
 "Are you sure you want to cancel this seminar? The related stays will not be "
 "cancelled."
 msgstr ""
+"Si è sicuri di voler annullare questo seminario? I soggiorni correlati non "
+"verranno annullati."
 
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_form
@@ -534,7 +536,7 @@ msgstr "Pernotti"
 #. odoo-python
 #: code:addons/stay/wizard/stay_line_xlsx.py:0
 msgid "Bfast"
-msgstr ""
+msgstr "Col."
 
 #. module: stay
 #. odoo-javascript
@@ -571,7 +573,7 @@ msgstr "COSTRUZIONE"
 #: model:ir.actions.act_window,name:stay.stay_stay_xlsx_action
 #: model:ir.ui.menu,name:stay.stay_stay_xlsx_menu
 msgid "Calendar Excel"
-msgstr ""
+msgstr "Calendario Excel"
 
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_form
@@ -617,7 +619,7 @@ msgstr "Pulisci"
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
 msgid "Close Registrations"
-msgstr ""
+msgstr "Chiudi iscrizioni"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_refectory__code
@@ -848,7 +850,7 @@ msgstr "Partenze"
 #: model:ir.model.fields,field_description:stay.field_stay_seminar__description
 #: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
 msgid "Description"
-msgstr ""
+msgstr "Descrizione"
 
 #. module: stay
 #. odoo-javascript
@@ -903,7 +905,7 @@ msgstr "Soggiorni in bozza, confermati e in corso"
 #. odoo-python
 #: code:addons/stay/wizard/stay_line_xlsx.py:0
 msgid "Edited on %s"
-msgstr ""
+msgstr "Modificato il %s"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_line_mass_update__end_date
@@ -917,7 +919,7 @@ msgstr "Data fine"
 #. odoo-python
 #: code:addons/stay/wizard/stay_line_xlsx.py:0
 msgid "End date must be after start date."
-msgstr ""
+msgstr "La data di fine deve essere successiva alla data di inizio."
 
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__assign_status__error
@@ -936,7 +938,7 @@ msgstr "Sera"
 #. module: stay
 #: model:ir.model,name:stay.model_stay_line_xlsx
 msgid "Excel Stay Line Export"
-msgstr ""
+msgstr "Esportazione Excel righe soggiorno"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_room__fire_report_exclude
@@ -1033,7 +1035,7 @@ msgstr "Frequenza"
 #: model:ir.model.fields.selection,name:stay.selection__stay_seminar__state__full
 #: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "Full"
-msgstr ""
+msgstr "Completo"
 
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_journal_print__report_type__general
@@ -1134,7 +1136,7 @@ msgstr "Nomi ospite"
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_seminar__guest_qty
 msgid "Guest Qty"
-msgstr ""
+msgstr "Numero ospiti"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_stay__guest_qty_to_assign
@@ -1317,7 +1319,7 @@ msgstr "Ultimo aggiornamento il"
 #. odoo-python
 #: code:addons/stay/wizard/stay_line_xlsx.py:0
 msgid "Lun."
-msgstr ""
+msgstr "Pra."
 
 #. module: stay
 #. odoo-javascript
@@ -1373,7 +1375,7 @@ msgstr "Assegnazione messa per camere soggiorno"
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_seminar__max_guest_qty
 msgid "Max Number of Guests"
-msgstr ""
+msgstr "Numero massimo di ospiti"
 
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_room_mass_assign__assign_type__full
@@ -1396,7 +1398,7 @@ msgstr "Pasti"
 #: model:ir.actions.act_window,name:stay.stay_line_xlsx_action
 #: model:ir.ui.menu,name:stay.stay_line_xlsx_menu
 msgid "Meals Excel"
-msgstr ""
+msgstr "Pasti Excel"
 
 #. module: stay
 #: model:ir.actions.act_window,name:stay.stay_meal_journal_print_action
@@ -1626,7 +1628,7 @@ msgstr "Notifica via e-mail"
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_stay__name
 msgid "Number"
-msgstr ""
+msgstr "Numero"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_seminar__message_needaction_counter
@@ -1693,12 +1695,12 @@ msgstr "Apri soggiorno"
 #: model:ir.model.fields.selection,name:stay.selection__stay_seminar__state__open
 #: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "Open for Registration"
-msgstr ""
+msgstr "Aperto alle iscrizioni"
 
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_seminar_search
 msgid "Open for Registration, Full and Current Seminars"
-msgstr ""
+msgstr "Seminari aperti alle iscrizioni, completi e in corso"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_room__fire_report_sequence
@@ -1714,7 +1716,7 @@ msgstr "Rito"
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_seminar__organizer_partner_id
 msgid "Organizer"
-msgstr ""
+msgstr "Organizzatore"
 
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__assign_status__over-assigned
@@ -1724,13 +1726,13 @@ msgstr "Sovra assegnato"
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_seminar__overbooked
 msgid "Overbooked"
-msgstr ""
+msgstr "Sovraprenotato"
 
 #. module: stay
 #. odoo-python
 #: code:addons/stay/wizard/stay_line_xlsx.py:0
 msgid "PN"
-msgstr ""
+msgstr "PN"
 
 #. module: stay
 #: model:ir.model.fields.selection,name:stay.selection__stay_stay__assign_status__partial
@@ -1797,7 +1799,7 @@ msgstr "Stampa resoconto 'Da pulire'"
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
 msgid "Re-open Registrations"
-msgstr ""
+msgstr "Riapri iscrizioni"
 
 #. module: stay
 #: model:ir.actions.act_window,name:stay.stay_refectory_action
@@ -1928,13 +1930,14 @@ msgstr "Camere da pulire"
 #: model_terms:ir.ui.view,arch_db:stay.stay_form
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
 msgid "Seminar"
-msgstr ""
+msgstr "Seminario"
 
 #. module: stay
 #. odoo-python
 #: code:addons/stay/models/stay_seminar.py:0
 msgid "Seminar '%(name)s' has a departure time but no departure date."
 msgstr ""
+"Il seminario '%(name)s' ha un'ora di partenza ma nessuna data di partenza."
 
 #. module: stay
 #. odoo-python
@@ -1943,6 +1946,8 @@ msgid ""
 "Seminar '%(name)s' has an arrival date (%(arrival_date)s) which is after the "
 "departure date (%(departure_date)s)."
 msgstr ""
+"Il seminario '%(name)s' ha una data di arrivo (%(arrival_date)s) successiva "
+"alla data di partenza (%(departure_date)s)."
 
 #. module: stay
 #. odoo-python
@@ -1951,23 +1956,25 @@ msgid ""
 "Seminar '%(name)s' has an arrival date and departure date on the same day (%"
 "(date)s) but the arrival time and departure time are incompatible."
 msgstr ""
+"Il seminario '%(name)s' ha la data di arrivo e di partenza nello stesso "
+"giorno (%(date)s), ma l'ora di arrivo e l'ora di partenza sono incompatibili."
 
 #. module: stay
 #. odoo-python
 #: code:addons/stay/models/stay_seminar.py:0
 msgid "Seminar '%(name)s' has an arrival time but no arrival date."
-msgstr ""
+msgstr "Il seminario '%(name)s' ha un'ora di arrivo ma nessuna data di arrivo."
 
 #. module: stay
 #: model:ir.actions.act_window,name:stay.stay_seminar_action
 #: model:ir.ui.menu,name:stay.stay_seminar_menu
 msgid "Seminars"
-msgstr ""
+msgstr "Seminari"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_stay__seminar_overbooked
 msgid "Seminary is Overbooked"
-msgstr ""
+msgstr "Il seminario è sovraprenotato"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_building__sequence
@@ -1987,17 +1994,17 @@ msgstr "Impostazioni"
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__show_breakfast
 msgid "Show Breakfast"
-msgstr ""
+msgstr "Mostra colazione"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__show_picnic
 msgid "Show Picnic"
-msgstr ""
+msgstr "Mostra picnic"
 
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_line_xlsx__show_rooms
 msgid "Show Rooms"
-msgstr ""
+msgstr "Mostra camere"
 
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_form
@@ -2079,7 +2086,7 @@ msgstr "Il soggiorno '%s' non è nello stato Bozza, Confermato o In corso."
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_seminar__stay_count
 msgid "Stay Count"
-msgstr ""
+msgstr "Numero soggiorni"
 
 #. module: stay
 #: model:ir.model,name:stay.model_stay_date_label
@@ -2119,7 +2126,7 @@ msgstr "Assegnazione messa camera soggiorno"
 #. module: stay
 #: model:ir.model,name:stay.model_stay_seminar
 msgid "Stay Seminar"
-msgstr ""
+msgstr "Seminario soggiorno"
 
 #. module: stay
 #: model:ir.model,name:stay.model_stay_tag
@@ -2194,7 +2201,7 @@ msgstr "In numero di ospiti deve essere positivo."
 #. module: stay
 #: model:ir.model.constraint,message:stay.constraint_stay_seminar_max_guest_qty_positive
 msgid "The maximum number of guests cannot be negative."
-msgstr ""
+msgstr "Il numero massimo di ospiti non può essere negativo."
 
 #. module: stay
 #: model:ir.model.constraint,message:stay.constraint_stay_line_bed_night_qty_positive
@@ -2283,7 +2290,7 @@ msgstr "Questa camera è già stata utilizzata in questo soggiorno."
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_seminar_form
 msgid "This seminar is <strong>overbooked</strong>."
-msgstr ""
+msgstr "Questo seminario è <strong>sovraprenotato</strong>."
 
 #. module: stay
 #. odoo-python
@@ -2304,7 +2311,7 @@ msgstr "Questa etichetta esiste già."
 #. module: stay
 #: model:ir.model.fields,field_description:stay.field_stay_seminar__name
 msgid "Title"
-msgstr ""
+msgstr "Titolo"
 
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_search
@@ -2347,7 +2354,7 @@ msgstr "Domani"
 #. odoo-python
 #: code:addons/stay/wizard/stay_line_xlsx.py:0
 msgid "Totals:"
-msgstr ""
+msgstr "Totali:"
 
 #. module: stay
 #: model:ir.model.fields,help:stay.field_stay_seminar__activity_exception_decoration
@@ -2475,7 +2482,7 @@ msgstr ""
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_form
 msgid "is <strong>overbooked</strong>."
-msgstr ""
+msgstr "è <strong>sovraprenotato</strong>."
 
 #. module: stay
 #: model_terms:ir.ui.view,arch_db:stay.stay_form
