@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2025-06-18 10:25+0000\n"
+"PO-Revision-Date: 2026-12-26 16:21+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.10.4\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_donation_donation__mass_request_count
@@ -31,7 +31,7 @@ msgstr "%d richieste di messa relative in attesa sono state cancellate."
 #. odoo-python
 #: code:addons/donation_mass/wizards/mass_journal_generate.py:0
 msgid "%s celebrants were not assigned."
-msgstr ""
+msgstr "%s celebranti non sono stati assegnati."
 
 #. module: donation_mass
 #: model:ir.actions.report,print_report_name:donation_mass.report_mass_request_transfer
@@ -39,91 +39,93 @@ msgid ""
 "'mass_request_transfer-%s%s' % (object.number or '-', object.state == "
 "'draft' and '-draft' or '')"
 msgstr ""
+"'mass_request_transfer-%s%s' % (object.number or '-', object.state == "
+"'draft' and '-draft' or '')"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__message_needaction
 msgid "Action Needed"
-msgstr ""
+msgstr "Azione richiesta"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__active
 msgid "Active"
-msgstr ""
+msgstr "Attiva"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__activity_ids
 msgid "Activities"
-msgstr ""
+msgstr "Attività"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Decorazione eccezione attività"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__activity_state
 msgid "Activity State"
-msgstr ""
+msgstr "Stato attività"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__activity_type_icon
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona tipo attività"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__amount_total
 msgid "Amount Total"
-msgstr ""
+msgstr "Importo totale"
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/models/res_partner.py:0
 msgid "An internal celebrant cannot be a company."
-msgstr ""
+msgstr "Un celebrante interno non può essere un'azienda."
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__analytic_distribution
 msgid "Analytic Distribution"
-msgstr ""
+msgstr "Distribuzione analitica"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__analytic_precision
 msgid "Analytic Precision"
-msgstr ""
+msgstr "Precisione analitica"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.religious_community_form
 #: model_terms:ir.ui.view,arch_db:donation_mass.religious_community_search
 msgid "Archived"
-msgstr ""
+msgstr "In archivio"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_form
 msgid "Are you sure you want to go back to draft?"
-msgstr ""
+msgstr "Sicuri di voler tornare a bozza?"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.swap_celebrant_form
 msgid ""
 "Are you sure you want to swap the celebrants of the two selected masses?"
-msgstr ""
+msgstr "Sicuri di voler scambiare i celebranti delle due messe selezionate?"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "Conteggio allegati"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_form
 msgid "Back to Draft"
-msgstr ""
+msgstr "Reimposta a bozza"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_journal_generate_form
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_journal_validate_form
 #: model_terms:ir.ui.view,arch_db:donation_mass.swap_celebrant_form
 msgid "Cancel"
-msgstr ""
+msgstr "Annulla"
 
 #. module: donation_mass
 #. odoo-python
@@ -142,6 +144,8 @@ msgid ""
 "Cannot delete mass dated %(date)s for %(partner)s because it is a %"
 "(mass_type_name)s which is an uninterrupted mass."
 msgstr ""
+"Impossibile eliminare la messa datata %(date)s per %(partner)s perché è di "
+"tipo %(mass_type_name)s che è una messa ininterrotta."
 
 #. module: donation_mass
 #. odoo-python
@@ -150,12 +154,16 @@ msgid ""
 "Cannot delete mass line dated %(date)s for %(partner)s because it is in "
 "'Done' state."
 msgstr ""
+"Impossibile eliminare la riga messa datata %(date)s per %(partner)s perché è "
+"in stato 'Completata'."
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/models/mass.py:0
 msgid "Cannot delete mass request '%s' because it is not in Waiting state."
 msgstr ""
+"Impossibile eliminare la richiesta messa '%s' perché non è in stato 'In "
+"attesa'."
 
 #. module: donation_mass
 #. odoo-python
@@ -164,6 +172,8 @@ msgid ""
 "Cannot delete mass request transfer dated %(date)s for %(celebrant)s because "
 "it is in 'Done' state."
 msgstr ""
+"Impossibile eliminare il trasferimento richiesta messa datato %(date)s per %"
+"(celebrant)s perché è in stato 'Completato'."
 
 #. module: donation_mass
 #. odoo-python
@@ -171,6 +181,8 @@ msgstr ""
 msgid ""
 "Cannot validate mass request transfer %s because it has no mass requests."
 msgstr ""
+"Impossibile validare il trasferimento richiesta messa %s perché non ha "
+"richieste messa."
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_donation_line__celebrant_id
@@ -190,20 +202,20 @@ msgstr "Celebrante"
 #. odoo-python
 #: code:addons/donation_mass/models/mass.py:0
 msgid "Celebrant is not set on mass request transfer '%s'."
-msgstr ""
+msgstr "Il celebrante non è impostato sul trasferimento richiesta messa '%s'."
 
 #. module: donation_mass
 #: model:ir.actions.act_window,name:donation_mass.celebrant_partner_action
 #: model:ir.ui.menu,name:donation_mass.mass_celebrants_menu
 #: model_terms:ir.ui.view,arch_db:donation_mass.view_res_partner_filter
 msgid "Celebrants"
-msgstr ""
+msgstr "Celebranti"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__date
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massline
 msgid "Celebration Date"
-msgstr ""
+msgstr "Data celebrazione"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_donation_line__mass_request_date
@@ -214,22 +226,22 @@ msgstr "Data richiesta celebrazione"
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__request_date_end
 msgid "Celebration Requested End Date"
-msgstr ""
+msgstr "Data fine richiesta celebrazione"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__name
 msgid "Community Code"
-msgstr ""
+msgstr "Codice comunità"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__long_name
 msgid "Community Name"
-msgstr ""
+msgstr "Nome comunità"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_res_company
 msgid "Companies"
-msgstr ""
+msgstr "Aziende"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_validate__company_id
@@ -237,30 +249,30 @@ msgstr ""
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__company_id
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__company_id
 msgid "Company"
-msgstr ""
+msgstr "Azienda"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__company_currency_id
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__company_currency_id
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__company_currency_id
 msgid "Company Currency"
-msgstr ""
+msgstr "Valuta azienda"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_res_config_settings
 msgid "Config Settings"
-msgstr ""
+msgstr "Impostazioni configurazione"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_res_partner
 msgid "Contact"
-msgstr ""
+msgstr "Contatto"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__conventual_id
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_line_search
 msgid "Conventual"
-msgstr ""
+msgstr "Conventuale"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_generate__create_uid
@@ -272,7 +284,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__create_uid
 #: model:ir.model.fields,field_description:donation_mass.field_swap_celebrant__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creato da"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_generate__create_date
@@ -284,12 +296,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__create_date
 #: model:ir.model.fields,field_description:donation_mass.field_swap_celebrant__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creato il"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_line_search
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_generate__display_name
@@ -301,12 +313,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__display_name
 #: model:ir.model.fields,field_description:donation_mass.field_swap_celebrant__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nome visualizzato"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__distribution_analytic_account_ids
 msgid "Distribution Analytic Account"
-msgstr ""
+msgstr "Conto analitico di distribuzione"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_donation_donation
@@ -320,7 +332,7 @@ msgstr "Donazione"
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_search
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Donation Date"
-msgstr ""
+msgstr "Data donazione"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_donation_line
@@ -335,7 +347,7 @@ msgstr "Righe donazione"
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_search
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_search
 msgid "Done"
-msgstr ""
+msgstr "Completato"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__partner_id
@@ -344,7 +356,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massline
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Donor"
-msgstr ""
+msgstr "Donatore"
 
 #. module: donation_mass
 #. odoo-python
@@ -354,66 +366,66 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_line_search
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_search
 msgid "Draft"
-msgstr ""
+msgstr "Bozza"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_validate__end_date
 msgid "End Date"
-msgstr ""
+msgstr "Data fine"
 
 #. module: donation_mass
 #: model:ir.model.fields.selection,name:donation_mass.selection__res_partner__celebrant__external
 msgid "External"
-msgstr ""
+msgstr "Esterno"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.view_res_partner_filter
 msgid "External Celebrants"
-msgstr ""
+msgstr "Celebranti esterni"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Seguito da"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguito da (partner)"
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request_transfer__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona Font Awesome es. fa-tasks"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_journal_generate_form
 msgid "Generate Journal"
-msgstr ""
+msgstr "Genera registro"
 
 #. module: donation_mass
 #: model:ir.actions.act_window,name:donation_mass.mass_journal_generate_action
 #: model:ir.model,name:donation_mass.model_mass_journal_generate
 #: model:ir.ui.menu,name:donation_mass.mass_journal_generate_menu
 msgid "Generate Masses Journal"
-msgstr ""
+msgstr "Genera registro messe"
 
 #. module: donation_mass
 #: model:product.template,name:donation_mass.product_product_mass_gregorian_product_template
 msgid "Gregorian Mass"
-msgstr ""
+msgstr "Messa gregoriana"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_line_search
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_search
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_search
 msgid "Group By"
-msgstr ""
+msgstr "Raggruppa per"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__has_message
 msgid "Has Message"
-msgstr ""
+msgstr "Ha un messaggio"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_generate__id
@@ -425,27 +437,27 @@ msgstr ""
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__id
 #: model:ir.model.fields,field_description:donation_mass.field_swap_celebrant__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__activity_exception_icon
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request_transfer__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona per indicare un'attività eccezione."
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request_transfer__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se selezionata, nuovi messaggi richiedono attenzione."
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request_transfer__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se selezionata, alcuni messaggi hanno un errore di consegna."
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_line__request_date
@@ -454,6 +466,8 @@ msgid ""
 "If the donor want the mass to be celebrated at a particular date, select it "
 "here. Otherwise, leave empty."
 msgstr ""
+"Se il donatore desidera che la messa sia celebrata in una data particolare, "
+"selezionarla qui. Altrimenti, lasciare vuoto."
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request__celebrant_id
@@ -461,12 +475,14 @@ msgid ""
 "If the donor want the mass to be celebrated by a particular celebrant, "
 "select it here. Otherwise, leave empty."
 msgstr ""
+"Se il donatore desidera che la messa sia celebrata da un celebrante "
+"particolare, selezionarlo qui. Altrimenti, lasciare vuoto."
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/wizards/mass_journal_validate.py:0
 msgid "Income account is not set for product '%s'."
-msgstr ""
+msgstr "Il conto ricavi non è impostato per il prodotto '%s'."
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_donation_line__intention
@@ -480,23 +496,23 @@ msgstr "Intenzione"
 #. module: donation_mass
 #: model:ir.model.fields.selection,name:donation_mass.selection__res_partner__celebrant__internal
 msgid "Internal"
-msgstr ""
+msgstr "Interno"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "Segue"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_generate__journal_date
 msgid "Journal Date"
-msgstr ""
+msgstr "Data registro"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__move_id
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__move_id
 msgid "Journal Entry"
-msgstr ""
+msgstr "Registrazione contabile"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_generate__write_uid
@@ -508,7 +524,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__write_uid
 #: model:ir.model.fields,field_description:donation_mass.field_swap_celebrant__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultimo aggiornamento di"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_generate__write_date
@@ -520,12 +536,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:donation_mass.field_religious_community__write_date
 #: model:ir.model.fields,field_description:donation_mass.field_swap_celebrant__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Ultimo aggiornamento il"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_generate__celebrant_ids
 msgid "List of celebrants"
-msgstr ""
+msgstr "Elenco dei celebranti"
 
 #. module: donation_mass
 #: model:ir.model.fields.selection,name:donation_mass.selection__product_template__donation_type__mass
@@ -533,23 +549,23 @@ msgstr ""
 #: model:ir.ui.menu,name:donation_mass.mass_title_menu
 #: model_terms:ir.ui.view,arch_db:donation_mass.res_config_settings_view_form
 msgid "Mass"
-msgstr ""
+msgstr "Messa"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massline
 msgid "Mass Journal"
-msgstr ""
+msgstr "Registro messe"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_mass_line
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__line_ids
 msgid "Mass Lines"
-msgstr ""
+msgstr "Righe messa"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_swap_celebrant__line_ids
 msgid "Mass Lines to Swap"
-msgstr ""
+msgstr "Righe messa da scambiare"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__product_id
@@ -557,12 +573,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_line_search
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_search
 msgid "Mass Product"
-msgstr ""
+msgstr "Prodotto messa"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__mass_remaining_quantity
 msgid "Mass Remaining Quantity"
-msgstr ""
+msgstr "Quantità messa rimanente"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_mass_request
@@ -574,18 +590,18 @@ msgstr "Richiesta messa"
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_type__code
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Mass Request Code"
-msgstr ""
+msgstr "Codice richiesta messa"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__request_date
 msgid "Mass Request Date"
-msgstr ""
+msgstr "Data richiesta messa"
 
 #. module: donation_mass
 #: model:ir.actions.report,name:donation_mass.report_mass_request_transfer
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_form
 msgid "Mass Request Transfer"
-msgstr ""
+msgstr "Trasferimento richiesta messa"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__type_id
@@ -597,13 +613,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_search
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massline
 msgid "Mass Request Type"
-msgstr ""
+msgstr "Tipo richiesta messa"
 
 #. module: donation_mass
 #: model:ir.actions.act_window,name:donation_mass.mass_request_type_action
 #: model:ir.ui.menu,name:donation_mass.mass_request_type_menu
 msgid "Mass Request Types"
-msgstr ""
+msgstr "Tipi richiesta messa"
 
 #. module: donation_mass
 #: model:ir.actions.act_window,name:donation_mass.mass_request_action
@@ -617,13 +633,13 @@ msgstr "Richieste messa"
 #: model:ir.model.fields,field_description:donation_mass.field_res_company__mass_stock_account_id
 #: model:ir.model.fields,field_description:donation_mass.field_res_config_settings__mass_stock_account_id
 msgid "Mass Stock Account"
-msgstr ""
+msgstr "Conto giacenza messa"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_res_company__mass_validation_journal_id
 #: model:ir.model.fields,field_description:donation_mass.field_res_config_settings__mass_validation_journal_id
 msgid "Mass Validation Journal"
-msgstr ""
+msgstr "Sezionale validazione messe"
 
 #. module: donation_mass
 #. odoo-python
@@ -631,6 +647,8 @@ msgstr ""
 msgid ""
 "Mass request '%s' cannot be transfered because it is not in waiting state."
 msgstr ""
+"La richiesta messa '%s' non può essere trasferita perché non è in stato di "
+"attesa."
 
 #. module: donation_mass
 #. odoo-python
@@ -646,39 +664,39 @@ msgstr "Messe"
 #. module: donation_mass
 #: model:ir.actions.report,name:donation_mass.report_mass_line
 msgid "Masses Journal"
-msgstr ""
+msgstr "Registro messe"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_form
 msgid "Masses Requests"
-msgstr ""
+msgstr "Richieste messa"
 
 #. module: donation_mass
 #: model:ir.actions.act_window,name:donation_mass.mass_request_transfer_action
 #: model:ir.ui.menu,name:donation_mass.mass_request_transfer_menu
 msgid "Masses Requests Transfer"
-msgstr ""
+msgstr "Trasferimento richieste messa"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Masses Transfer"
-msgstr ""
+msgstr "Trasferimento messe"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Errore di consegna messaggio"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Messaggi"
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/wizards/mass_journal_validate.py:0
 msgid "Missing Mass Validation Journal on company '%s'."
-msgstr ""
+msgstr "Sezionale validazione messe mancante nell'azienda '%s'."
 
 #. module: donation_mass
 #. odoo-python
@@ -690,7 +708,7 @@ msgstr "Conto giacenza messa non disponibile nell'azienda '%s'."
 #. odoo-python
 #: code:addons/donation_mass/models/mass.py:0
 msgid "Missing stock account on mass request %s."
-msgstr ""
+msgstr "Conto giacenza mancante nella richiesta messa %s."
 
 #. module: donation_mass
 #. odoo-python
@@ -699,117 +717,119 @@ msgid ""
 "More than one mass are assigned to the same celebrant %s. Please, modify "
 "requests."
 msgstr ""
+"Più di una messa è assegnata allo stesso celebrante %s. Modificare le "
+"richieste."
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Scadenza mia attività"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.religious_community_search
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_type_search
 msgid "Name or Code"
-msgstr ""
+msgstr "Nome o codice"
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/models/mass.py:0
 msgid "New"
-msgstr ""
+msgstr "Nuovo"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Scadenza prossima attività"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__activity_summary
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Riepilogo prossima attività"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__activity_type_id
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo prossima attività"
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/wizards/mass_journal_generate.py:0
 msgid "No celebrants were selected !"
-msgstr ""
+msgstr "Nessun celebrante selezionato!"
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/wizards/mass_journal_validate.py:0
 msgid "No mass to validate between %(start_date)s and %(end_date)s."
-msgstr ""
+msgstr "Nessuna messa da validare tra %(start_date)s e %(end_date)s."
 
 #. module: donation_mass
 #: model:product.template,name:donation_mass.product_product_mass_novena_product_template
 msgid "Novena Mass"
-msgstr ""
+msgstr "Messa di novena"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "Numero di azioni"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "Numero di errori"
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request_transfer__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Numero di messaggi che richiedono un'azione"
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request_transfer__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Numero di messaggi con errore di consegna"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__unit_offering
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__offering
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Offering"
-msgstr ""
+msgstr "Offerta"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__unit_offering
 msgid "Offering per Mass"
-msgstr ""
+msgstr "Offerta per messa"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_form
 msgid "Other Infos"
-msgstr ""
+msgstr "Altre informazioni"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_line_search
 msgid "Partner"
-msgstr ""
+msgstr "Partner"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_res_company__mass_post_move
 #: model:ir.model.fields,field_description:donation_mass.field_res_config_settings__mass_post_move
 msgid "Post Move"
-msgstr ""
+msgstr "Contabilizza registrazione"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_form
 msgid "Print"
-msgstr ""
+msgstr "Stampa"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_product_template
 msgid "Product"
-msgstr ""
+msgstr "Prodotto"
 
 #. module: donation_mass
 #. odoo-python
@@ -818,13 +838,15 @@ msgid ""
 "Product %s is linked to a Mass Request Type but it's Donation Type is not "
 "'Mass'."
 msgstr ""
+"Il prodotto %s è collegato a un tipo richiesta messa ma il suo tipo "
+"donazione non è 'Messa'."
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__quantity
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_type__quantity
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Quantity"
-msgstr ""
+msgstr "Quantità"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__donation_id
@@ -840,38 +862,38 @@ msgstr "Riga donazione relativa"
 #: model:ir.actions.act_window,name:donation_mass.religious_community_action
 #: model:ir.ui.menu,name:donation_mass.religious_community_menu
 msgid "Religious Communities"
-msgstr ""
+msgstr "Comunità religiose"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_religious_community
 msgid "Religious Community"
-msgstr ""
+msgstr "Comunità religiosa"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__remaining_offering
 msgid "Remaining Offering"
-msgstr ""
+msgstr "Offerta rimanente"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__activity_user_id
 msgid "Responsible User"
-msgstr ""
+msgstr "Utente responsabile"
 
 #. module: donation_mass
 #: model:product.template,name:donation_mass.product_product_mass_simple_product_template
 msgid "Simple Mass"
-msgstr ""
+msgstr "Messa semplice"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_journal_validate__start_date
 msgid "Start Date"
-msgstr ""
+msgstr "Data inizio"
 
 #. module: donation_mass
 #: model:ir.model.fields.selection,name:donation_mass.selection__mass_request__state__started
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_search
 msgid "Started"
-msgstr ""
+msgstr "Avviata"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_line__state
@@ -880,7 +902,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_line_search
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_search
 msgid "State"
-msgstr ""
+msgstr "Stato"
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request_transfer__activity_state
@@ -890,39 +912,43 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Stato in base alle attività\n"
+"Scaduto: la data richiesta è trascorsa\n"
+"Oggi: la data attività è oggi\n"
+"Pianificato: attività future."
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__stock_account_id
 msgid "Stock Account"
-msgstr ""
+msgstr "Conto giacenza"
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/wizards/mass_journal_validate.py:0
 msgid "Stock account is not set on mass request '%s'."
-msgstr ""
+msgstr "Il conto giacenza non è impostato sulla richiesta messa '%s'."
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.swap_celebrant_form
 msgid "Swap"
-msgstr ""
+msgstr "Scambia"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_swap_celebrant
 msgid "Swap Celebrant"
-msgstr ""
+msgstr "Scambia celebrante"
 
 #. module: donation_mass
 #: model:ir.actions.act_window,name:donation_mass.swap_celebrant_action
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_line_tree
 msgid "Swap Celebrants"
-msgstr ""
+msgstr "Scambia celebranti"
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/models/mass.py:0
 msgid "The 'Mass Validation Journal' is not set on company '%s'."
-msgstr ""
+msgstr "Il 'Sezionale validazione messe' non è impostato nell'azienda '%s'."
 
 #. module: donation_mass
 #. odoo-python
@@ -931,6 +957,8 @@ msgid ""
 "The 2 mass lines that you selected have different dates (%(date1)s and %"
 "(date2)s). You can swap celebrants only between 2 masses of the same date."
 msgstr ""
+"Le 2 righe messa selezionate hanno date diverse (%(date1)s e %(date2)s). È "
+"possibile scambiare i celebranti solo tra 2 messe della stessa data."
 
 #. module: donation_mass
 #. odoo-python
@@ -939,6 +967,8 @@ msgid ""
 "The celebrant %(celebrant)s has an assigned mass for %(partner)s, but he is "
 "not available today."
 msgstr ""
+"Il celebrante %(celebrant)s ha una messa assegnata per %(partner)s, ma oggi "
+"non è disponibile."
 
 #. module: donation_mass
 #. odoo-python
@@ -947,17 +977,21 @@ msgid ""
 "The number of requests for this day exceeds the number of celebrants. "
 "Please, modify requests."
 msgstr ""
+"Il numero di richieste per questo giorno supera il numero di celebranti. "
+"Modificare le richieste."
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/wizards/mass_journal_validate.py:0
 msgid "The start date (%(start_date)s) is after the end date (%(end_date)s)."
 msgstr ""
+"La data di inizio (%(start_date)s) è successiva alla data di fine (%"
+"(end_date)s)."
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request__offering
 msgid "The total offering amount in company currency."
-msgstr ""
+msgstr "L'importo totale dell'offerta nella valuta dell'azienda."
 
 #. module: donation_mass
 #. odoo-python
@@ -966,69 +1000,73 @@ msgid ""
 "There is already a journal for %s. You cannot generate another journal for "
 "that date. Odoo has reverted to the default date."
 msgstr ""
+"Esiste già un registro per il %s. Non è possibile generare un altro registro "
+"per quella data. Odoo ha ripristinato la data predefinita."
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request__unit_offering
 msgid "This field is the offering amount per mass in company currency."
 msgstr ""
+"Questo campo indica l'importo dell'offerta per messa nella valuta "
+"dell'azienda."
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Total Amount:"
-msgstr ""
+msgstr "Importo totale:"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__mass_quantity
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__mass_total
 msgid "Total Mass Quantity"
-msgstr ""
+msgstr "Quantità totale messe"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Total Number of Masses:"
-msgstr ""
+msgstr "Numero totale di messe:"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_line_tree
 msgid "Total Offering"
-msgstr ""
+msgstr "Offerta totale"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_tree
 msgid "Transfer"
-msgstr ""
+msgstr "Trasferisci"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__transfer_date
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_search
 msgid "Transfer Date"
-msgstr ""
+msgstr "Data trasferimento"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Transfer Date:"
-msgstr ""
+msgstr "Data trasferimento:"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__number
 msgid "Transfer Number"
-msgstr ""
+msgstr "Numero trasferimento"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__transfer_id
 msgid "Transfer Operation"
-msgstr ""
+msgstr "Operazione di trasferimento"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.report_massrequesttransfer
 msgid "Transfer To:"
-msgstr ""
+msgstr "Trasferisci a:"
 
 #. module: donation_mass
 #: model:ir.model.fields.selection,name:donation_mass.selection__mass_request__state__transfered
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_search
 msgid "Transfered"
-msgstr ""
+msgstr "Trasferita"
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_mass_request_transfer
@@ -1038,57 +1076,57 @@ msgstr "Richieste messa trasferite"
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request_transfer__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo di attività eccezione sul record."
 
 #. module: donation_mass
 #: model:ir.model,name:donation_mass.model_mass_request_type
 msgid "Types of Mass Requests"
-msgstr ""
+msgstr "Tipi di richieste messa"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request__uninterrupted
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_type__uninterrupted
 msgid "Uninterrupted"
-msgstr ""
+msgstr "Ininterrotta"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_transfer_form
 msgid "Validate"
-msgstr ""
+msgstr "Valida"
 
 #. module: donation_mass
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_journal_validate_form
 msgid "Validate Journal"
-msgstr ""
+msgstr "Valida registro"
 
 #. module: donation_mass
 #: model:ir.actions.act_window,name:donation_mass.mass_journal_validate_action
 #: model:ir.model,name:donation_mass.model_mass_journal_validate
 #: model:ir.ui.menu,name:donation_mass.mass_journal_validate_menu
 msgid "Validate Masses Journal"
-msgstr ""
+msgstr "Valida registro messe"
 
 #. module: donation_mass
 #: model:ir.model.fields.selection,name:donation_mass.selection__mass_request__state__waiting
 #: model_terms:ir.ui.view,arch_db:donation_mass.mass_request_search
 msgid "Waiting"
-msgstr ""
+msgstr "In attesa"
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/wizards/mass_journal_generate.py:0
 msgid "Warning"
-msgstr ""
+msgstr "Attenzione"
 
 #. module: donation_mass
 #: model:ir.model.fields,field_description:donation_mass.field_mass_request_transfer__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Messaggi sito web"
 
 #. module: donation_mass
 #: model:ir.model.fields,help:donation_mass.field_mass_request_transfer__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Cronologia comunicazioni sito web"
 
 #. module: donation_mass
 #. odoo-python
@@ -1097,12 +1135,14 @@ msgid ""
 "You are about to generate another journal for %s : it is allowed for that "
 "date."
 msgstr ""
+"Si sta per generare un altro registro per il %s: è consentito per quella "
+"data."
 
 #. module: donation_mass
 #. odoo-python
 #: code:addons/donation_mass/wizards/swap_celebrant.py:0
 msgid "You should only select 2 mass lines (%d were selected)."
-msgstr ""
+msgstr "È necessario selezionare solo 2 righe messa (%d selezionate)."
 
 #~ msgid "Mass Requests to Transfer"
 #~ msgstr "Richieste messa da trasferire"
